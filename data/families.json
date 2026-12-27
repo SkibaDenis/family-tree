@@ -1,5 +1,70 @@
 [
   {
+    "id": "f14",
+    "parents": [
+      "p040",
+      "p041"
+    ],
+    "children": [
+      {
+        "person": "p038",
+        "status": "document",
+        "sources": [
+          "a025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f13",
+    "parents": [
+      "p038",
+      "p039"
+    ],
+    "children": [
+      {
+        "person": "p037",
+        "status": "document",
+        "sources": [
+          "a006",
+          "a025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f12",
+    "parents": [
+      "p037"
+    ],
+    "children": [
+      {
+        "person": "p024",
+        "status": "document",
+        "sources": [
+          "a006",
+          "a021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f11",
+    "parents": [
+      "p034",
+      "p035"
+    ],
+    "children": [
+      {
+        "person": "p026",
+        "status": "document",
+        "sources": [
+          "a022"
+        ]
+      }
+    ]
+  },
+  {
     "id": "f1",
     "parents": [
       "p026",
@@ -11,6 +76,14 @@
         "status": "document",
         "sources": [
           "a009"
+        ]
+      },
+      {
+        "person": "p036",
+        "status": "document",
+        "sources": [
+          "a009",
+          "a020"
         ]
       }
     ]
@@ -24,8 +97,10 @@
     "children": [
       {
         "person": "p012",
-        "status": "hypothesis",
-        "sources": []
+        "status": "document",
+        "sources": [
+          "a020"
+        ]
       }
     ]
   },
@@ -44,9 +119,11 @@
       },
       {
         "person": "p013",
-        "status": "hypothesis",
-        "sources": [],
-        "comment": "Ждём метрику рождения Наталии ~1888 г. (ГАКК 801/22/54)"
+        "status": "document",
+        "sources": [
+          "a021"
+        ],
+        "comment": "ГАКК 801/22/54, кадр 99, 17.08.1888, жен. № 177 (Спиридон Прокофьев Власенко и Параскева Романова)"
       },
       {
         "person": "p029",
