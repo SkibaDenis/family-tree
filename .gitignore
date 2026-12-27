@@ -1,0 +1,6 @@
+# Автономный однофайловый снимок (30+ МБ, генерируется локально командой node build.cjs)
+Drevo-Next.html
+*.tmp
+node_modules/
+.DS_Store
+Thumbs.db

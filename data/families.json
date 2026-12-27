@@ -1,0 +1,209 @@
+[
+  {
+    "id": "f1",
+    "parents": [
+      "p026",
+      "p027"
+    ],
+    "children": [
+      {
+        "person": "p022",
+        "status": "document",
+        "sources": [
+          "a009"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f2",
+    "parents": [
+      "p022",
+      "p023"
+    ],
+    "children": [
+      {
+        "person": "p012",
+        "status": "hypothesis",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "id": "f3",
+    "parents": [
+      "p024",
+      "p025"
+    ],
+    "children": [
+      {
+        "person": "p033",
+        "status": "document",
+        "sources": [],
+        "comment": "ГАКК 801/22/51, кадр 119, 15.10.1884, муж. № 215 (Спиридон Прокофьев Власенко и Параскева)"
+      },
+      {
+        "person": "p013",
+        "status": "hypothesis",
+        "sources": [],
+        "comment": "Ждём метрику рождения Наталии ~1888 г. (ГАКК 801/22/54)"
+      },
+      {
+        "person": "p029",
+        "status": "hypothesis",
+        "sources": [
+          "a005"
+        ],
+        "comment": "Восприемник Василия Гордиенко (07.04.1911), совпадает отчество и фамилия с Наталией"
+      }
+    ]
+  },
+  {
+    "id": "f4",
+    "parents": [
+      "p012",
+      "p013"
+    ],
+    "marriage": "09.01.1906",
+    "sources": [
+      "a003"
+    ],
+    "children": [
+      {
+        "person": "p009",
+        "status": "hypothesis",
+        "sources": []
+      },
+      {
+        "person": "p016",
+        "status": "document",
+        "sources": [
+          "a005"
+        ]
+      },
+      {
+        "person": "p017",
+        "status": "hypothesis",
+        "sources": [
+          "a017"
+        ]
+      },
+      {
+        "person": "p018",
+        "status": "hypothesis",
+        "sources": [
+          "a016"
+        ]
+      },
+      {
+        "person": "p019",
+        "status": "document",
+        "sources": [
+          "a011"
+        ]
+      },
+      {
+        "person": "p020",
+        "status": "hypothesis",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "id": "f5",
+    "parents": [
+      "p008",
+      "p009"
+    ],
+    "sources": [
+      "a001",
+      "a002"
+    ],
+    "children": [
+      {
+        "person": "p015",
+        "status": "family",
+        "sources": []
+      },
+      {
+        "person": "p004",
+        "status": "family",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "id": "f6",
+    "parents": [
+      "p017"
+    ],
+    "children": [
+      {
+        "person": "p021",
+        "status": "family",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "id": "f7",
+    "parents": [
+      "p010",
+      "p011"
+    ],
+    "children": [
+      {
+        "person": "p007",
+        "status": "family",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "id": "f8",
+    "parents": [
+      "p004",
+      "p005"
+    ],
+    "children": [
+      {
+        "person": "p002",
+        "status": "family",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "id": "f9",
+    "parents": [
+      "p006",
+      "p007"
+    ],
+    "children": [
+      {
+        "person": "p003",
+        "status": "family",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "id": "f10",
+    "parents": [
+      "p002",
+      "p003"
+    ],
+    "children": [
+      {
+        "person": "p001",
+        "status": "family",
+        "sources": []
+      },
+      {
+        "person": "p014",
+        "status": "family",
+        "sources": []
+      }
+    ]
+  }
+]
