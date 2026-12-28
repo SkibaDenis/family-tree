@@ -262,6 +262,11 @@
         "person": "p002",
         "status": "family",
         "sources": []
+      },
+      {
+        "person": "p053",
+        "status": "family",
+        "sources": []
       }
     ]
   },
@@ -393,6 +398,70 @@
           "a044"
         ],
         "comment": "Отчество Антонович подтверждено свидетельством 28.12.1834 (ГАКК 250/2/964, к. 269); София (~1767 г.р., 83 г. в 1850 г., двор № 446) — вероятная мать Ефима и жена Антона."
+      }
+    ]
+  },
+  {
+    "id": "f20",
+    "parents": [
+      "p053"
+    ],
+    "children": [
+      {
+        "person": "p054",
+        "status": "family",
+        "sources": []
+      },
+      {
+        "person": "p055",
+        "status": "family",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "id": "f21",
+    "parents": [
+      "p015",
+      "p056"
+    ],
+    "children": [
+      {
+        "person": "p057",
+        "status": "family",
+        "sources": []
+      },
+      {
+        "person": "p059",
+        "status": "family",
+        "sources": []
+      }
+    ]
+  },
+  {
+    "id": "f22",
+    "parents": [
+      "p057",
+      "p058"
+    ],
+    "children": []
+  },
+  {
+    "id": "f23",
+    "parents": [
+      "p059",
+      "p060"
+    ],
+    "children": [
+      {
+        "person": "p061",
+        "status": "family",
+        "sources": []
+      },
+      {
+        "person": "p062",
+        "status": "family",
+        "sources": []
       }
     ]
   }
