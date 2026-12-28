@@ -46,6 +46,10 @@ function layout(D,groups,limit,W,H,gx,gy){
      }
    }
    for(let p of pools)for(let b of p.list){
+     if(links===up&&b.members.length===2){
+       let [u,v]=b.members,pu=up[u].filter(j=>pos[j]!=null).map(j=>pos[j]),pv=up[v].filter(j=>pos[j]!=null).map(j=>pos[j]);
+       if(pu.length&&pv.length&&avg(pu)>avg(pv))b.members=[v,u];
+     }
      b.x=b.offset+p.v;b.members.forEach((i,j)=>pos[i]=b.x+(j-(b.members.length-1)/2)*(W+gx))
    }
  }

@@ -56,6 +56,10 @@ function layout(D,groups,limit,W,H,gx,gy){
      }
    }
    for(let p of pools)for(let b of p.list){
+     if(links===up&&b.members.length===2){
+       let [u,v]=b.members,pu=up[u].filter(j=>pos[j]!=null).map(j=>pos[j]),pv=up[v].filter(j=>pos[j]!=null).map(j=>pos[j]);
+       if(pu.length&&pv.length&&avg(pu)>avg(pv))b.members=[v,u];
+     }
      b.x=b.offset+p.v;b.members.forEach((i,j)=>pos[i]=b.x+(j-(b.members.length-1)/2)*(W+gx))
    }
  }
@@ -102,6 +106,7 @@ for(let [i,x] of r){positions[i]=[x,y];let p=D[i],a=arts(i),risk=unc.includes(i)
 let surname=p.surname||'',name=p.given||'',pat=p.patronymic||'',size=Math.min(25,(W*(style==='round'?.78:.9))/(.59*Math.max(surname.length,name.length,pat.length,1)));
 tiles+='<button aria-label="'+p.name+'" data-i="'+i+'" class=person style="--t:'+color(i)+';--size:'+size+'px;left:'+(x-W/2)+'px;top:'+(y-H/2)+'px;width:'+W+'px;height:'+H+'px" onclick="if(!drag)person('+i+')"><span class=monogram>'+initials(p)+'</span><span class=details><b>'+surname+'</b><span>'+name+'</span><span class=pat>'+pat+'</span><small>'+(p.year||'—')+'</small></span>'+(risk?'<i>'+(p.status==='conflict'?'!':'?')+'</i>':'')+(a.length?'<span class=refs>'+ic(4)+' '+a.length+'</span>':'')+'</button>'}});
 function path(d,ids,col='#a6a18e',dash=false){lines+='<path data-ids="'+ids.join(',')+'" d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2" '+(dash?'stroke-dasharray="6 5"':'')+'/>'}
+const busLanes=new Map();
 for(let [a,b,C,marr] of groups){if(!positions[a])continue;let [x,y]=positions[a],r=b==null?x:positions[b][0],m=(x+r)/2,L=C.filter(k=>!filter||!unc.includes(k)),start=y;
 if(b!=null){
  let far=Math.abs(x-r)>W+gx+1;
@@ -111,8 +116,14 @@ if(b!=null){
 }
 if(marr&&gy>=64)heads+='<div class=badge style="left:'+m+'px;top:'+(y+H/2+4)+'px">Брак · '+marr+'</div>';
 if(!L.length)continue;
-let h=y+H/2+gy*.55;path('M'+m+' '+start+'V'+h,[a,b,...L]);let xs=L.map(k=>positions[k][0]);
-path('M'+Math.min(m,...xs)+' '+h+'H'+Math.max(m,...xs),[a,b,...L]);
+let xs=L.map(k=>positions[k][0]),x1=Math.min(m,...xs),x2=Math.max(m,...xs);
+if(!busLanes.has(y))busLanes.set(y,[]);
+let used=busLanes.get(y),lane=0;
+while(used.some(([l,u1,u2])=>l===lane&&u1<=x2+6&&u2>=x1-6))lane++;
+used.push([lane,x1,x2]);
+let h=y+H/2+gy*.55+(lane%2===0?lane/2:-Math.ceil(lane/2))*10;
+path('M'+m+' '+start+'V'+h,[a,b,...L]);
+path('M'+x1+' '+h+'H'+x2,[a,b,...L]);
 for(let k of L){let [u,v]=positions[k];path('M'+u+' '+h+'V'+(v-H/2),[a,b,k],unc.includes(k)?D[k].status==='conflict'?'#9e3931':'#af6e3b':proof.includes(k)?'#41775c':'#999889',unc.includes(k))}}
 w.innerHTML='<svg>'+lines+'</svg>'+heads+tiles;
 w.querySelectorAll('button').forEach(el=>{let i=+el.dataset.i;el.onpointermove=e=>{if(!e.buttons&&e.pointerType==='mouse')showtip(e,D[i].name+'<small>'+numeral(gen(i))+' поколение · '+(labels[D[i].status]||'')+' · '+arts(i).length+' материалов'+'</small>')};el.onpointerenter=e=>{if(!e.buttons&&e.pointerType==='mouse')light(i)};el.onpointerleave=()=>{vanish();light(sel)}});

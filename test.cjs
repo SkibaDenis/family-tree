@@ -12,6 +12,14 @@ function checkLayout({D,groups}){
     const xs=r.map(a=>a[1]).sort((a,b)=>a-b);
     xs.forEach((x,i)=>{assert(x>=W/2&&x+W/2<=width);if(i)assert(x-xs[i-1]>=W+39.99)})
    }
+   const pos=Object.fromEntries(rows.flat()),up=D.map(()=>[]);
+   groups.forEach(([a,b,C])=>C.forEach(c=>{if(a!=null)up[c].push(a);if(b!=null)up[c].push(b)}));
+   const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
+   for(const [a,b] of groups){
+    if(b==null||pos[a]==null||pos[b]==null)continue;
+    const [L,R]=pos[a]<pos[b]?[a,b]:[b,a],pL=up[L].filter(u=>pos[u]!=null).map(u=>pos[u]),pR=up[R].filter(u=>pos[u]!=null).map(u=>pos[u]);
+    if(pL.length&&pR.length)assert(avg(pL)<=avg(pR)+0.01,'Crossing couple: '+D[L].short+' + '+D[R].short);
+   }
   }
  }
 }
