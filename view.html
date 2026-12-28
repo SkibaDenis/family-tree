@@ -37,7 +37,7 @@ tools.innerHTML=btn('options()',ic(1)+'Карточки ⌄','glass')+btn('layer
 main.innerHTML='<div id=field><div id=world></div></div>';let w=$('world'),field=$('field');positions={};let tiles='',lines='',heads='';
 let [,W,H]=styles[style],plan=layout(D,groups,limit,W,H,gx,gy);width=plan.width;height=plan.height;w.style.width=width+'px';w.style.height=height+'px';w.className=style;
 plan.rows.forEach((r,j)=>{let y=j*(H+gy)+H/2+14;
-let years=r.map(([i])=>D[i].year.match(/\d{4}/)?.[0]).filter(Boolean).sort();
+let years=r.map(([i])=>/^[\s–—-]/.test(D[i].year||'')?null:D[i].year.match(/\d{4}/)?.[0]).filter(Boolean).sort();
 heads+='<div class=generation style="top:'+(y-23)+'px">'+numeral(plan.levels[j])+'<small>'+(years.length?[...new Set([years[0],years.at(-1)])].join('–'):'')+'</small></div>';
 for(let [i,x] of r){positions[i]=[x,y];let p=D[i],a=arts(i),risk=unc.includes(i);
 let surname=p.surname||'',name=p.given||'',pat=p.patronymic||'',size=Math.min(25,(W*(style==='round'?.78:.9))/(.59*Math.max(surname.length,name.length,pat.length,1)));
