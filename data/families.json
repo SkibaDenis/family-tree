@@ -220,6 +220,11 @@
         "person": "p004",
         "status": "family",
         "sources": []
+      },
+      {
+        "person": "p063",
+        "status": "family",
+        "sources": []
       }
     ],
     "marriage": "10.11.1926"
