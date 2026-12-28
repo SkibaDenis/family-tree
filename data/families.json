@@ -156,7 +156,7 @@
     "children": [
       {
         "person": "p009",
-        "status": "hypothesis",
+        "status": "document",
         "sources": [
           "a033",
           "a036"
@@ -201,8 +201,8 @@
   {
     "id": "f5",
     "parents": [
-      "p008",
-      "p009"
+      "p009",
+      "p008"
     ],
     "sources": [
       "a033",
