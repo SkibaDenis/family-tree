@@ -62,7 +62,7 @@ function compile(db){
    throw Error('Семья '+D[i].id+' не соединена с поколением I. Добавьте связь или оставьте только анкеты в people.')
  }
  const E=events.map(v=>{check(Number.isInteger(v.year),'Неверный год '+v.id);return [v.year,v.heading||v.title,v.reader||v.description||'',v.source?aid(v.source):null,v.people.map(pid)]}).sort((a,b)=>a[0]-b[0]);
- const L=places.map(p=>[p.name,p.region||'',p.reader||p.description||'',p.people.map(pid),(p.sources||[]).map(aid)]);
+ const L=places.map(p=>[p.name,p.region||'',p.reader||p.description||'',p.people.map(pid),(p.sources||[]).map(aid),p.coords||null,p.id]);
  const placeIndex=lookup(places,'Место');
  D.forEach((p,i)=>{
    for(const id of (p.placeIds||[])){const list=L[placeIndex(id)][3];if(!list.includes(i))list.push(i)}
