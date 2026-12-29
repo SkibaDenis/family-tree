@@ -24,7 +24,7 @@ function compile(db){
    check(/^#[0-9a-f]{6}$/i.test(color),'Цвет '+p.id);
    return {...p,short,name:full,color,year:p.years||String(p.born||'').match(/^(?:\d{1,2}\.\d{1,2}\.)?(\d{4})\b/)?.[1]||'',bio:p.bio||'',note:p.note||'',portrait:p.portrait?aid(p.portrait):null,refs:[],notes:[],level:null}
  });
- const A=sources.map(a=>({...a,desc:a.description||'',ids:(a.people||[]).map(pid)}));
+ const A=sources.map(a=>({...a,originalTitle:a.title,title:a.heading||a.title,desc:a.description||'',ids:(a.people||[]).map(pid)}));
  function link(i,k){if(!D[i].refs.includes(k))D[i].refs.push(k);if(!A[k].ids.includes(i))A[k].ids.push(i)}
  A.forEach((a,k)=>a.ids.forEach(i=>link(i,k)));
  D.forEach((p,i)=>{if(p.portrait!=null)link(i,p.portrait)});
@@ -61,8 +61,8 @@ function compile(db){
    D[i].level=1;let tmp=[i];walk(tmp);tmp.forEach(j=>D[j].level=null);
    throw Error('Семья '+D[i].id+' не соединена с поколением I. Добавьте связь или оставьте только анкеты в people.')
  }
- const E=events.map(v=>{check(Number.isInteger(v.year),'Неверный год '+v.id);return [v.year,v.title,v.description||'',v.source?aid(v.source):null,v.people.map(pid)]}).sort((a,b)=>a[0]-b[0]);
- const L=places.map(p=>[p.name,p.region||'',p.description||'',p.people.map(pid),(p.sources||[]).map(aid)]);
+ const E=events.map(v=>{check(Number.isInteger(v.year),'Неверный год '+v.id);return [v.year,v.heading||v.title,v.reader||v.description||'',v.source?aid(v.source):null,v.people.map(pid)]}).sort((a,b)=>a[0]-b[0]);
+ const L=places.map(p=>[p.name,p.region||'',p.reader||p.description||'',p.people.map(pid),(p.sources||[]).map(aid)]);
  const placeIndex=lookup(places,'Место');
  D.forEach((p,i)=>{
    for(const id of (p.placeIds||[])){const list=L[placeIndex(id)][3];if(!list.includes(i))list.push(i)}
@@ -75,7 +75,7 @@ function compile(db){
    if(b!=null&&yr&&!E.some(e=>e[0]===+yr&&e[4].includes(a)&&e[4].includes(b)))E.push([+yr,'Брак · '+D[a].short+' и '+D[b].short,m,null,[a,b]])
  }
  E.sort((a,b)=>a[0]-b[0]);
- const S=stories.map(s=>({...s,person:pid(s.person),sources:s.sources.map(aid),more:(s.more||[]).map(aid)}));
+ const S=stories.map(s=>({...s,person:pid(s.person),title:s.heading||s.title,text:s.reader||s.text,after:s.end||s.after,sources:(s.photos||s.sources).map(aid),more:(s.links||s.more||[]).map(aid)}));
  check(['classic','square','round','type'].includes(cfg.style),'Стиль карточки');
  for(let k of ['gapX','gapY'])check(Number.isFinite(cfg[k])&&cfg[k]>=24&&cfg[k]<=250,'Отступ '+k);
  return {D,A,groups,events:E,places:L,stories:S,cfg,labels}
