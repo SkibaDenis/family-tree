@@ -189,7 +189,7 @@ function downloadFan(){let s=$('fanSvg');if(!s)return;let b=new Blob([s.outerHTM
 function renderMap(){
  const proj=(lat,lon)=>[(lon-15)/(46-15)*820+20,(61.5-lat)/(61.5-42.5)*390+25];
  const byId=new Map(places.map((p,i)=>[p[6],{i,p,xy:p[5]?proj(p[5][0],p[5][1]):null}]));
- const routes=[['l7','l1','1809','#345746'],['l8','l1','1884','#345746'],['l10','l1','1801','#547560'],['l3','l1','XX в.','#8c5a4a'],['l2','l1','1937','#8c5a4a'],['l1','l6','1941','#9e3931'],['l6','l5','1941','#9e3931'],['l1','l11','XX в.','#6e7d82'],['l1','l4','XX в.','#6e7d82']];
+ const routes=[['l7','l1','1809','#345746'],['l8','l1','1884','#345746'],['l10','l1','1801','#547560'],['l3','l1','XX в.','#8c5a4a'],['l2','l1','1937','#8c5a4a'],['l1','l11','XX в.','#6e7d82'],['l1','l4','XX в.','#6e7d82']];
  let grid='';for(let la=45;la<=60;la+=5){let y=proj(la,20)[1];grid+='<line x1="0" y1="'+y+'" x2="860" y2="'+y+'" stroke="#d7dfd4" stroke-width="0.8"/><text x="8" y="'+(y-4)+'" font-size="10" fill="#95a192">'+la+'°N</text>'}
  for(let lo=20;lo<=45;lo+=5){let x=proj(50,lo)[0];grid+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="440" stroke="#d7dfd4" stroke-width="0.8"/><text x="'+(x+3)+'" y="14" font-size="10" fill="#95a192">'+lo+'°E</text>'}
  // Stylized sea silhouettes (Black Sea, Sea of Azov, Baltic corner)
@@ -225,7 +225,7 @@ function initLeaflet(){
   map.attributionControl.setPrefix('');
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'&copy; Esri',maxZoom:13}).addTo(map);
   const byId=new Map(places.map((p,i)=>[p[6],{i,p,c:p[5]}]));
-  const routes=[['l7','l1','1809','#345746'],['l8','l1','1884','#345746'],['l10','l1','1801','#547560'],['l3','l1','XX в.','#8c5a4a'],['l2','l1','1937','#8c5a4a'],['l1','l6','1941','#9e3931'],['l6','l5','1941','#9e3931'],['l1','l11','XX в.','#6e7d82'],['l1','l4','XX в.','#6e7d82']];
+  const routes=[['l7','l1','1809','#345746'],['l8','l1','1884','#345746'],['l10','l1','1801','#547560'],['l3','l1','XX в.','#8c5a4a'],['l2','l1','1937','#8c5a4a'],['l1','l11','XX в.','#6e7d82'],['l1','l4','XX в.','#6e7d82']];
   for(let [f,t,yr,col] of routes){
    let a=byId.get(f),b=byId.get(t);if(!a?.c||!b?.c)continue;
    let [la1,lo1]=a.c,[la2,lo2]=b.c,ml=(la1+la2)/2+Math.abs(lo2-lo1)*.08,mo=(lo1+lo2)/2;
